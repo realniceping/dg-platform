@@ -1,7 +1,14 @@
 {
+  "compilerOptions": {
+    "typeRoots": ["./node_modules/@types", "types"]
+  },
   "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
+  ],
+  "include": [
+    "types/**/*.d.ts",
+    "types/*.d.ts",
   ]
 }
