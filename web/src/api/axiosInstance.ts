@@ -10,8 +10,16 @@ const http: AxiosInstance = axios.create({
   headers: {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
-    'Authorization' : `Bearer ${localStorage.getItem("auth_token") || ""}`
   },
+});
+
+// Добавляем interceptor для установки токена при каждом запросе
+http.interceptors.request.use((config) => {
+  const token = localStorage.getItem("auth_token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 export default http;
