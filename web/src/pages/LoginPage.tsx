@@ -10,27 +10,30 @@ export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const {user, isLoading, error} = useAppSelector(x => x.auth)
+  const { isLoading } = useAppSelector((x) => x.auth);
 
-    const navigate = useNavigate();
-    const dispatch = useAppDispatch();
-    const handleCheckAuthAndNavigate = () => {
-      dispatch(checkAuth())
-        .then(() => {
-          navigate("/dashboard");
-        });
-    }
-    
-    useEffect(() => {
-      handleCheckAuthAndNavigate();
-    }, [])
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+
+  // Проверяем авторизацию при загрузке страницы
+  useEffect(() => {
+    dispatch(checkAuth()).unwrap().then(() => {
+      navigate("/dashboard");
+    }).catch(() => {
+      console.log("[AUTH] cannot login no saved sessions");
+    })
+  }, []);
 
   const handleSubmit = async (e: React.MouseEvent<HTMLElement>) => {
     e.preventDefault();
-    
+
     dispatch(login({
-      password, email
-    }));
+        password,
+        email,
+      }))
+    .unwrap().then(() => {
+      navigate("/dashboard");
+    });
   };
 
   return (
@@ -38,32 +41,37 @@ export const LoginPage: React.FC = () => {
       <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
         <h1 className="text-center text-2xl font-bold mb-6 text-gray-800">Авторизация</h1>
 
+        <div>
+          <P>Почта</P>
+          <Input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="example@mail.com"
+            disabled={isLoading}
+          />
+        </div>
 
-        {/* <form onSubmit={handleSubmit} className="space-y-4"> */}
-          <div>
-            <P >
-              Почта
-            </P>
-            <Input
-              type={"email"}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            ></Input>
-          </div>
+        <div className="mt-4">
+          <P>Пароль</P>
+          <Input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+            disabled={isLoading}
+          />
+        </div>
 
-          <div className='mt-2'>
-            <P>
-              Пароль
-            </P>
-            <Input
-              type={"password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            ></Input>
-          </div>
-
-          <Button type='primary' className='w-full mt-2' loading={isLoading} onClick={handleSubmit}>Войти</Button>
-        {/* </form> */}
+        <Button
+          type="primary"
+          className="w-full mt-6"
+          loading={isLoading}
+          onClick={handleSubmit}
+          disabled={!email || !password}
+        >
+          Войти
+        </Button>
       </div>
     </div>
   );

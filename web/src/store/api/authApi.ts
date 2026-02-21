@@ -37,7 +37,8 @@ export const login = createAsyncThunk(
         if(res.status >= 200 && res.status < 300){
 
             localStorage.setItem("auth_token", res.data.token);
-            return res.data.user;
+            window.location.reload();
+            return res.data;
         }
         rejectWithValue("Произошла обшибка, пользователь не найден");
     } catch (error) {
@@ -54,6 +55,33 @@ export const logout = createAsyncThunk(
         http.post("/logout");
     } catch (error) {
       return rejectWithValue('Ошибка выхода');
+    }
+  }
+);
+
+export const fetchUserOrganizations = createAsyncThunk(
+  'auth/fetchUserOrganizations',
+  async (_, { rejectWithValue }) => {
+    try {
+      const res = await http.get<{ organizations: Organization[] }>("/organizations");
+      return res.data.organizations;
+    } catch (error) {
+      return rejectWithValue('Ошибка получения организаций');
+    }
+  }
+);
+
+export const createOrganization = createAsyncThunk(
+  'auth/createOrganization',
+  async (
+    payload: { name: string },
+    { rejectWithValue }
+  ) => {
+    try {
+      const res = await http.post<Organization>("/organizations", payload);
+      return res.data;
+    } catch (error) {
+      return rejectWithValue('Ошибка создания организации');
     }
   }
 );
