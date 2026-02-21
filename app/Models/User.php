@@ -28,6 +28,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'selected_org_id',
     ];
 
     /**
@@ -35,9 +36,17 @@ class User extends Authenticatable
      */
     public function organizations(): BelongsToMany
     {
-        return $this->belongsToMany(Organization::class, 'organization_user', 'user_id', 'org_id')
+        return $this->belongsToMany(Organization::class, 'organization_users', 'user_id', 'org_id')
             ->withPivot('role_id')
             ->withTimestamps();
+    }
+
+    /**
+     * Get the selected organization of the user.
+     */
+    public function selectedOrganization()
+    {
+        return $this->belongsTo(Organization::class, 'selected_org_id', 'org_id');
     }
 
     /**

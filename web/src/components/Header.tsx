@@ -9,9 +9,14 @@ import { LogoutOutlined, UserOutlined } from '@ant-design/icons';
 
 export const Header: React.FC = () => {
   const user = useAppSelector((state) => state.auth.user);
+  const organizations = useAppSelector((state) => state.organization.items);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
+
+  const selectedOrganization = user?.selected_org_id
+    ? organizations.find((org) => org.org_id === user.selected_org_id)
+    : null;
 
   const handleLogout = async () => {
     setIsLoading(true);
@@ -58,7 +63,14 @@ export const Header: React.FC = () => {
         height: 46,
       }}
     >
-      <div className="flex items-center justify-end h-full">
+      <div className="flex items-center justify-between h-full">
+        <div>
+          {selectedOrganization && (
+            <span className="text-sm font-medium text-gray-700">
+              {selectedOrganization.name}
+            </span>
+          )}
+        </div>
         <div>
           <Dropdown menu={{items}}  placement="bottomRight">
             <Button
