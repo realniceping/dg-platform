@@ -1,0 +1,13 @@
+{ 
+    "plansDirectory": "./docs/plans" ,
+    "env": {
+        "ENABLE_TOOL_SEARCH": "auto:5"
+    }, 
+    "model": "cluade-haiku-4-6",
+    "language": "russian",
+    "autoUpdatesChannel": "stable",
+    "permissions": {
+        "defaultMode": "acceptEdits"
+    },
+    "cleanupPeriodDays": 7
+}
