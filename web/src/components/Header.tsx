@@ -3,7 +3,7 @@ import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { logout } from '../store/api/authApi';
 import { useNavigate } from 'react-router-dom';
 import { Button, Dropdown, Avatar, type MenuProps } from 'antd';
-import { LogoutOutlined, UserOutlined } from '@ant-design/icons';
+import { BankOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
 
 
 
@@ -17,6 +17,10 @@ export const Header: React.FC = () => {
   const selectedOrganization = user?.selected_org_id
     ? organizations.find((org) => org.org_id === user.selected_org_id)
     : null;
+
+  console.log("header selected organization", selectedOrganization)
+  console.log("header user", user)
+
 
   const handleLogout = async () => {
     setIsLoading(true);
@@ -63,14 +67,16 @@ export const Header: React.FC = () => {
         height: 46,
       }}
     >
-      <div className="flex items-center justify-between h-full">
-        <div>
+      <div className="flex items-center justify-end h-full space-x-4">
+        <div className='cursor-pointer'>
           {selectedOrganization && (
             <span className="text-sm font-medium text-gray-700">
+              <BankOutlined/> &nbsp;
               {selectedOrganization.name}
             </span>
           )}
         </div>
+        
         <div>
           <Dropdown menu={{items}}  placement="bottomRight">
             <Button

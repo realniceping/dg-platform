@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Layout } from 'antd';
-import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Sidebar } from '../components/Sidebar';
 // import { Footer } from '../components/Footer';
@@ -15,11 +15,11 @@ export const MainLayout: React.FC = () => {
   const isLoading = useAppSelector((state) => state.auth.isLoading);
   const isMobile = useAppSelector((state) => state.system.isMobile);
   const organizations = useAppSelector((state) => state.organization.items);
-  const organizationLoading = useAppSelector((state) => state.organization.isLoading);
+  // const organizationLoading = useAppSelector((state) => state.organization.isLoading);
 
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const location = useLocation();
+  // const location = useLocation();
 
   useEffect(() => {
     dispatch(checkAuth()).unwrap()
@@ -33,10 +33,11 @@ export const MainLayout: React.FC = () => {
 
   // Проверяем организации, если пользователь авторизован и не на странице выбора организации
   useEffect(() => {
-    if (user && organizations.length === 0 && !organizationLoading && location.pathname !== '/select-organization') {
-      navigate('/select-organization');
-    }
-  }, [user, organizations, organizationLoading, location.pathname, navigate]);
+    // if (location.pathname == '/select-organization') return;
+    console.log(organizations);
+    if(organizations.length !== 0) return navigate("/dashboard");
+    if(organizations.length == 0) return navigate("/select-organization")
+  }, [organizations]);
 
   // Отслеживаем изменение размера окна
   useEffect(() => {
@@ -63,9 +64,6 @@ export const MainLayout: React.FC = () => {
   }
 
   // Если на странице выбора организации, не показываем Header и Sidebar
-  if (location.pathname === '/select-organization') {
-    return <Outlet />;
-  }
 
   return (
     <Layout style={{ minHeight: '100vh' }}>

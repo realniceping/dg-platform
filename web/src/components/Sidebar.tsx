@@ -1,26 +1,51 @@
 import React, { useState, useEffect } from 'react';
 import { Layout, Menu, Drawer, Button, Affix } from 'antd';
-import { MenuOutlined, DashboardOutlined, BackwardOutlined } from '@ant-design/icons';
+import { MenuOutlined, DashboardOutlined, BackwardOutlined, BarsOutlined, SettingOutlined, FileTextOutlined } from '@ant-design/icons';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 const { Sider } = Layout;
 
-interface MenuItem {
-  key: string;
-  icon: React.ReactNode;
+interface MenuItemConfig {
+  key: string; // совпадает с маршрутом
+  icon?: React.ReactNode;
   label: string;
-  path: string;
+  children?: MenuItemConfig[];
 }
 
-const menuItems: MenuItem[] = [
+const menuConfig: MenuItemConfig[] = [
   {
-    key: 'dashboard',
+    key: '/dashboard',
     icon: <DashboardOutlined />,
     label: 'Панель управления',
-    path: '/dashboard',
   },
-  // Добавляйте больше пунктов меню здесь
+  {
+    key: '/tickets',
+    icon: <FileTextOutlined />,
+    label: 'Задачи',
+  },
+  {
+    key: 'settings-group',
+    icon: <SettingOutlined />,
+    label: 'Настройки',
+    children: [
+      {
+        key: '/ticket-stages',
+        icon: <BarsOutlined />,
+        label: 'Этапы задач',
+      },
+    ],
+  },
 ];
+
+// Преобразуем menuConfig в формат для Ant Design Menu
+const getMenuItems = (items: MenuItemConfig[]): any[] => {
+  return items.map((item) => ({
+    key: item.key,
+    icon: item.icon,
+    label: item.label,
+    children: item.children ? getMenuItems(item.children) : undefined,
+  }));
+};
 
 export const Sidebar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -42,25 +67,17 @@ export const Sidebar: React.FC = () => {
   }, []);
 
   const handleMenuClick = (key: string) => {
-    const item = menuItems.find((m) => m.key === key);
-    if (item) {
-      navigate(item.path);
-      setMobileOpen(false);
-    }
+    // Ключ совпадает с маршрутом
+    navigate(key);
+    setMobileOpen(false);
   };
-
-  const selectedKey = menuItems.find((m) => m.path === location.pathname)?.key || 'dashboard';
 
   const menuContent = (
     <Menu
       mode="inline"
-      selectedKeys={[selectedKey]}
-      items={menuItems.map((item) => ({
-        key: item.key,
-        icon: item.icon,
-        label: item.label,
-        onClick: () => handleMenuClick(item.key),
-      }))}
+      selectedKeys={[location.pathname]}
+      items={getMenuItems(menuConfig)}
+      onClick={(e) => handleMenuClick(e.key)}
       style={{ border: 'none' }}
     />
   );

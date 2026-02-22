@@ -5,11 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+// use Laravel\Sanctum\HasApiTokens;
 
 class Organization extends Model
 {
-    use HasApiTokens, HasUuids;
+    use  HasUuids;
 
     protected $primaryKey = 'org_id';
 
@@ -27,5 +28,21 @@ class Organization extends Model
         return $this->belongsToMany(User::class, 'organization_user', 'org_id', 'user_id')
             ->withPivot('role_id')
             ->withTimestamps();
+    }
+
+    /**
+     * Get the ticket stages that belong to this organization.
+     */
+    public function ticketStages(): HasMany
+    {
+        return $this->hasMany(TicketStage::class, 'org_id', 'org_id');
+    }
+
+    /**
+     * Get all tickets that belong to this organization.
+     */
+    public function tickets(): HasMany
+    {
+        return $this->hasMany(Ticket::class, 'org_id', 'org_id');
     }
 }

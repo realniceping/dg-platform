@@ -46,7 +46,7 @@ export const OrganizationSelectionPage: React.FC = () => {
           />
         </div>
 
-        <Space className="w-full mt-6" direction="vertical" size="middle">
+        <Space className="w-full mt-6"  size="middle">
           <Button
             type="primary"
             className="w-full"

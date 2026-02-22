@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Organization;
+use App\Models\OrganizatonUser;
 use App\Models\Role;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
@@ -42,9 +44,21 @@ class OrganizationController extends Controller
 
         $ownerRole = Role::where('name', 'owner')->first();
 
-        $organization->users()->attach($userId, [
-            'role_id' => $ownerRole->role_id,
+        // $organization->users()->attach($userId, [
+        //     'role_id' => $ownerRole->role_id,
+        // ]);
+
+        OrganizatonUser::create([
+            "user_id" => $userId,
+            "org_id" => $organization->org_id,
+            "role_id" => $ownerRole->role_id
         ]);
+
+        User::where("user_id", $userId)->update([
+            "selected_org_id" => $organization->org_id
+        ]);
+
+
 
         return response()->json($organization, 201);
     }

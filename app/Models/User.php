@@ -7,6 +7,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -47,6 +48,22 @@ class User extends Authenticatable
     public function selectedOrganization()
     {
         return $this->belongsTo(Organization::class, 'selected_org_id', 'org_id');
+    }
+
+    /**
+     * Get all tickets created by this user.
+     */
+    public function createdTickets(): HasMany
+    {
+        return $this->hasMany(Ticket::class, 'creator_user_id', 'user_id');
+    }
+
+    /**
+     * Get all tickets assigned to this user.
+     */
+    public function assignedTickets(): HasMany
+    {
+        return $this->hasMany(Ticket::class, 'assign_user_id', 'user_id');
     }
 
     /**

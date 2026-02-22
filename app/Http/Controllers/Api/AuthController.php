@@ -69,9 +69,7 @@ class AuthController extends Controller
             return response()->json(['message' => 'Unauthenticated'], 401);
         }
 
-        return response()->json([
-            'user' => Auth::user()
-        ]);
+        return response()->json(Auth::user());
     }
 
 }

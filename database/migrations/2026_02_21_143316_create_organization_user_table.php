@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('organization_user', function (Blueprint $table) {
+        Schema::create('organization_users', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('user_id')->references('user_id')->on('users')->onDelete('cascade');
             $table->foreignUuid('org_id')->references('org_id')->on('organizations')->onDelete('cascade');
